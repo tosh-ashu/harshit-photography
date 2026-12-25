@@ -35,6 +35,14 @@
     background-repeat:no-repeat; background-position:right 4% top 14%, left 4% bottom 6%;
     background-size:min(60vw,420px), min(55vw,360px); }
   .hero { padding-bottom:220px; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20260%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%0A%3Ccircle%20cx%3D%27400%27%20cy%3D%27150%27%20r%3D%2755%27%20fill%3D%27%23f3b45b%27/%3E%0A%3Cpath%20fill%3D%27%23dcae78%27%20d%3D%27M0%20190L120%20100L220%20170L330%20110L470%20190L590%2095L710%20165L800%20120V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27%23a8713d%27%20d%3D%27M0%20200Q150%20150%20300%20205T580%20195T800%20185V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27%235a3a20%27%20d%3D%27M0%20235Q200%20195%20420%20232T800%20222V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27none%27%20stroke%3D%27%235a3a20%27%20stroke-width%3D%273%27%20d%3D%27M230%2060q12-12%2024%200q12-12%2024%200M540%2045q10-10%2020%200q10-10%2020%200%27/%3E%0A%3Cg%20fill%3D%27%232b1c10%27%20transform%3D%27translate%28-125%202%29%27%3E%3Ccircle%20cx%3D%27645%27%20cy%3D%27196%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M637%20204h16l3%2030h-22Z%27/%3E%3Ccircle%20cx%3D%27667%27%20cy%3D%27198%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M662%20206h10l14%2028h-30Z%27/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 220px no-repeat, linear-gradient(#fdf8ee, #f6ddb4); }
+  #services .grid { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  #services .card { padding:12px 8px; border-radius:10px; }
+  #services .icon { font-size:1.5rem; }
+  #services h3 { font-size:.9rem; line-height:1.35; }
+  /* Upload footer.jpg to use your own photo here */
+  footer { background:linear-gradient(rgba(20,12,6,.45),rgba(20,12,6,.55)), url("footer.jpg") center / cover no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20260%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27s%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23141b33%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237a4a3a%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%27800%27%20height%3D%27260%27%20fill%3D%27url%28%23s%29%27/%3E%3Ccircle%20cx%3D%27560%27%20cy%3D%2755%27%20r%3D%2722%27%20fill%3D%27%23f6e3b0%27/%3E%0A%3Cg%20fill%3D%27%23fff%27%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2740%27%20r%3D%271.6%27/%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%2790%27%20r%3D%271.2%27/%3E%3Ccircle%20cx%3D%27320%27%20cy%3D%2728%27%20r%3D%271.4%27/%3E%3Ccircle%20cx%3D%27470%27%20cy%3D%2735%27%20r%3D%271.2%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27105%27%20r%3D%271.6%27/%3E%3Ccircle%20cx%3D%27180%27%20cy%3D%27120%27%20r%3D%271.2%27/%3E%3Ccircle%20cx%3D%27520%27%20cy%3D%27100%27%20r%3D%271%27/%3E%3C/g%3E%0A%3Cpath%20fill%3D%27%234a2f2c%27%20d%3D%27M0%20190L110%20130L230%20200L350%20140L500%20215L630%20135L800%20200V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27%231f140d%27%20d%3D%27M0%20225Q200%20190%20420%20230T800%20215V260H0Z%27/%3E%3C/svg%3E") center / cover no-repeat, var(--ink); padding-top:56px; padding-bottom:48px; text-shadow:0 1px 4px #000; }
+  footer .script { color:#f0c878; }
+  footer .script small { color:#fbf5e9; }
 </style>
 </head>
 <body>
@@ -65,33 +73,72 @@
 
 <section id="gallery">
   <h2>Gallery</h2>
-  <div id="albums"></div>
+  <div id="albums" class="tiles"></div>
 </section>
 
+<dialog id="viewer">
+  <div class="bar"><h3 id="vtitle"></h3><button type="button" id="vclose" class="btn" style="margin:0">Close</button></div>
+  <div class="grid" id="vgrid"></div>
+  <p id="vempty">Photos coming soon.</p>
+</dialog>
+
+<style>
+  .tiles { display:grid; gap:16px; grid-template-columns:1.4fr 1fr 1fr; grid-auto-rows:230px; }
+  .tile { position:relative; overflow:hidden; border:0; border-radius:24px; background:linear-gradient(160deg,#c9a46a,#4a2f1a); cursor:pointer; }
+  .tile:first-child { grid-row:span 2; }
+  .tiles .tile:last-child { grid-column:1 / -1; }
+  .tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .tile span { position:absolute; left:0; right:0; bottom:0; padding:48px 18px 16px; text-align:left; color:#fff; font:600 1.15rem Poppins,sans-serif; background:linear-gradient(transparent,rgba(0,0,0,.7)); }
+  @media (max-width:700px) {
+    .tiles { grid-template-columns:1fr 1fr; grid-auto-rows:170px; gap:10px; }
+    .tile:first-child, .tile:last-child { grid-column:span 2; }
+    .tile:first-child { grid-row:span 2; }
+  }
+  #viewer { width:100%; height:100%; max-width:100%; max-height:100%; border:0; padding:16px; background:var(--cream); color:var(--ink); overflow:auto; }
+  #viewer .bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+</style>
+
 <script>
-  // Upload photos named like wedding-1.jpg, wedding-2.jpg (numbers in order, no gaps)
+  // Upload photos named like wedding-1.jpg, wedding-2.jpg (numbers in order, no gaps). Photo 1 is the cover.
   const ALBUMS = { wedding:"Wedding", prewedding:"Pre Wedding", maternity:"Maternity", baby:"Baby", drone:"Drone", events:"Events" };
-  Object.entries(ALBUMS).forEach(function ([key, title]) {
-    const box = document.createElement("div");
-    box.innerHTML = `<h3 style="margin:28px 0 12px">${title}</h3><div class="grid"></div><p>Photos coming soon.</p>`;
-    document.getElementById("albums").appendChild(box);
-    const grid = box.querySelector(".grid");
-    function load(n) {
+  const viewer = document.getElementById("viewer");
+  const vgrid = document.getElementById("vgrid");
+  let openCount = 0;
+
+  function openAlbum(key, title) {
+    const run = ++openCount;
+    document.getElementById("vtitle").textContent = title;
+    vgrid.replaceChildren();
+    document.getElementById("vempty").hidden = false;
+    viewer.showModal();
+    viewer.scrollTop = 0;
+    (function load(n) {
       const img = new Image();
       img.alt = `${title} photo ${n}`;
       img.onload = function () {
+        if (run !== openCount) return;
         const link = document.createElement("a");
         link.className = "photo";
         link.href = img.src;
         link.target = "_blank";
         link.appendChild(img);
-        grid.appendChild(link);
-        box.querySelector("p").hidden = true;
+        vgrid.appendChild(link);
+        document.getElementById("vempty").hidden = true;
         load(n + 1);
       };
       img.src = `${key}-${n}.jpg`;
-    }
-    load(1);
+    })(1);
+  }
+  document.getElementById("vclose").addEventListener("click", function () { viewer.close(); });
+
+  Object.entries(ALBUMS).forEach(function ([key, title]) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "tile";
+    tile.innerHTML = `<img src="${key}-1.jpg" alt=""><span>${title}</span>`;
+    tile.querySelector("img").onerror = function () { this.remove(); };
+    tile.addEventListener("click", function () { openAlbum(key, title); });
+    document.getElementById("albums").appendChild(tile);
   });
 </script>
 
@@ -148,13 +195,14 @@
   <p class="script">Harshit Photography<small style="display:block; font:600 .75rem Poppins,sans-serif; letter-spacing:1px">Where Every Click Counts.</small></p>
   <p>Nargol, Gujarat</p>
   <p><a href="tel:+917874742359">+91 78747 42359</a> · <a href="https://www.instagram.com/harshit_patel.__">Instagram</a></p>
+  <p style="margin-top:16px; font-size:.85rem">Made with ❤️ in Gujarat, India</p>
 </footer>
 
 <script>
   document.getElementById("form").addEventListener("submit", function (e) {
     e.preventDefault();
     const d = new FormData(e.target);
-    const text = `Hello, I want to book a date.\nName: ${d.get("name")}\nService: ${d.get("service")}\nDate: ${d.get("date")}\nPlace: ${d.get("place")}`;
+    const text = `Hello, I want to book a date.\nName: ${d.get("name")}\nService: ${d.get("service")}\nDate: ${d.get("date").split("-").reverse().join("-")}\nPlace: ${d.get("place")}`;
     location.href = "https://wa.me/917874742359?text=" + encodeURIComponent(text);
   });
 </script>
