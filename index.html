@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshit Photography | Nargol, Gujarat</title>
+<meta name="description" content="Wedding, pre-wedding, maternity, baby, drone and event photography in Nargol, Gujarat.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2b1c10; --cream:#fbf5e9; --gold:#b7822f; --soft:#f1e2c2; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Poppins,system-ui,sans-serif; background:var(--cream); color:var(--ink); line-height:1.65; }
+  header, section, footer { padding:32px max(16px, calc((100% - 1040px)/2)); }
+  header { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+  .logo { font:700 1.8rem 'Dancing Script',cursive; }
+  nav a { color:inherit; text-decoration:none; margin-right:16px; }
+  .hero { text-align:center; padding-top:64px; padding-bottom:64px; background:radial-gradient(circle,#fff,var(--soft)); }
+  h1,h2 { font-family:'Playfair Display',serif; line-height:1.2; }
+  h1 { font-size:clamp(2.4rem,8vw,4.5rem); }
+  h2 { text-align:center; margin-bottom:24px; }
+  .script { font:700 clamp(1.6rem,5vw,2.4rem) 'Dancing Script',cursive; color:var(--gold); }
+  .btn { display:inline-block; margin:20px 6px 0; padding:12px 26px; border-radius:40px; background:var(--gold); color:#fff; border:0; font:600 1rem Poppins,sans-serif; text-decoration:none; cursor:pointer; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .card { background:#fff; border:1px solid var(--soft); border-radius:14px; padding:22px; text-align:center; }
+  .icon { font-size:2.2rem; }
+  .photo { aspect-ratio:4/5; border:2px dashed var(--gold); border-radius:12px; display:grid; place-items:center; overflow:hidden; }
+  .photo img { width:100%; height:100%; object-fit:cover; }
+  form { display:grid; gap:12px; max-width:520px; margin:0 auto; }
+  input, select { width:100%; padding:12px; border:1px solid var(--soft); border-radius:8px; font:inherit; background:#fff; color:var(--ink); }
+  footer { background:var(--ink); color:var(--cream); text-align:center; }
+  footer a { color:var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Harshit Photography</div>
+  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#book">Book</a></nav>
+</header>
+
+<section class="hero">
+  <p>WHERE EVERY CLICK COUNTS</p>
+  <h1>Booking Open</h1>
+  <p class="script">2026 - 2027 Season</p>
+  <a class="btn" href="#book">Book your date</a>
+  <a class="btn" href="https://wa.me/917874742359">WhatsApp</a>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">📷</div><h3>Wedding Photography</h3></div>
+    <div class="card"><div class="icon">🎬</div><h3>Cinematic Film</h3></div>
+    <div class="card"><div class="icon">🚁</div><h3>Drone Shoots</h3></div>
+    <div class="card"><div class="icon">🤰</div><h3>Maternity Shoot</h3></div>
+    <div class="card"><div class="icon">👶</div><h3>Baby Shoot</h3></div>
+    <div class="card"><div class="icon">💑</div><h3>Pre Wedding Shoot</h3></div>
+    <div class="card"><div class="icon">🎉</div><h3>Events &amp; More</h3></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <!-- To add a photo, replace the words with: <img src="photo1.jpg" alt="Wedding couple"> -->
+  <div class="grid">
+    <div class="photo">Wedding</div>
+    <div class="photo">Pre Wedding</div>
+    <div class="photo">Maternity</div>
+    <div class="photo">Baby</div>
+    <div class="photo">Drone</div>
+    <div class="photo">Events</div>
+  </div>
+</section>
+
+<section id="book">
+  <h2>Book Your Dates</h2>
+  <form id="form">
+    <input name="name" placeholder="Your name" aria-label="Your name" required>
+    <select name="service" aria-label="Service">
+      <option>Wedding Photography</option><option>Cinematic Film</option><option>Drone Shoot</option>
+      <option>Maternity Shoot</option><option>Baby Shoot</option><option>Pre Wedding Shoot</option><option>Event</option>
+    </select>
+    <input name="date" type="date" aria-label="Date" required>
+    <input name="place" placeholder="Venue or city" aria-label="Venue or city" required>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  <p class="script">Harshit Photography</p>
+  <p>Nargol, Gujarat</p>
+  <p><a href="tel:+917874742359">+91 78747 42359</a> · <a href="https://www.instagram.com/harshit_patel.__">Instagram</a></p>
+</footer>
+
+<script>
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const text = `Hello, I want to book a date.\nName: ${d.get("name")}\nService: ${d.get("service")}\nDate: ${d.get("date")}\nPlace: ${d.get("place")}`;
+    location.href = "https://wa.me/917874742359?text=" + encodeURIComponent(text);
+  });
+</script>
+</body>
+</html>
