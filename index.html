@@ -15,7 +15,7 @@
   header { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
   .logo { font:700 1.8rem 'Dancing Script',cursive; }
   nav a { color:inherit; text-decoration:none; margin-right:16px; }
-  .hero { text-align:center; padding-top:64px; padding-bottom:64px; background:radial-gradient(circle,#fff,var(--soft)); }
+  .hero { text-align:center; padding-top:64px; padding-bottom:64px; background:radial-gradient(circle,rgba(255,255,255,.55),rgba(241,226,194,.55)); }
   h1,h2 { font-family:'Playfair Display',serif; line-height:1.2; }
   h1 { font-size:clamp(2.4rem,8vw,4.5rem); }
   h2 { text-align:center; margin-bottom:24px; }
@@ -30,16 +30,20 @@
   input, select { width:100%; padding:12px; border:1px solid var(--soft); border-radius:8px; font:inherit; background:#fff; color:var(--ink); }
   footer { background:var(--ink); color:var(--cream); text-align:center; }
   footer a { color:var(--soft); }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.22;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20140%27%20fill%3D%27none%27%20stroke%3D%27%23b7822f%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2788%27%20y%3D%2755%27%20width%3D%2764%27%20height%3D%2734%27%20rx%3D%2714%27/%3E%3Cpath%20d%3D%27M92%2062L45%2038M148%2062L195%2038M95%2082L60%20100M145%2082L180%20100M45%2038V26M195%2038V26M60%20100V90M180%20100V90%27/%3E%3Cellipse%20cx%3D%2745%27%20cy%3D%2723%27%20rx%3D%2738%27%20ry%3D%276%27/%3E%3Cellipse%20cx%3D%27195%27%20cy%3D%2723%27%20rx%3D%2738%27%20ry%3D%276%27/%3E%3Cellipse%20cx%3D%2760%27%20cy%3D%2787%27%20rx%3D%2728%27%20ry%3D%275%27/%3E%3Cellipse%20cx%3D%27180%27%20cy%3D%2787%27%20rx%3D%2728%27%20ry%3D%275%27/%3E%3Cpath%20d%3D%27M108%2089v12h24V89%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27112%27%20r%3D%2711%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27112%27%20r%3D%274%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20140%27%20fill%3D%27none%27%20stroke%3D%27%23b7822f%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2712%27%20y%3D%2735%27%20width%3D%27176%27%20height%3D%2795%27%20rx%3D%2712%27/%3E%3Cpath%20d%3D%27M62%2035l12-22h52l12%2022M28%2035v-9h22v9%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2782%27%20r%3D%2738%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2782%27%20r%3D%2726%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2782%27%20r%3D%2711%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%2754%27%20r%3D%276%27/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 4% top 14%, left 4% bottom 6%;
+    background-size:min(60vw,420px), min(55vw,360px); }
+  .hero { padding-bottom:220px; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20260%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%0A%3Ccircle%20cx%3D%27400%27%20cy%3D%27150%27%20r%3D%2755%27%20fill%3D%27%23f3b45b%27/%3E%0A%3Cpath%20fill%3D%27%23dcae78%27%20d%3D%27M0%20190L120%20100L220%20170L330%20110L470%20190L590%2095L710%20165L800%20120V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27%23a8713d%27%20d%3D%27M0%20200Q150%20150%20300%20205T580%20195T800%20185V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27%235a3a20%27%20d%3D%27M0%20235Q200%20195%20420%20232T800%20222V260H0Z%27/%3E%0A%3Cpath%20fill%3D%27none%27%20stroke%3D%27%235a3a20%27%20stroke-width%3D%273%27%20d%3D%27M230%2060q12-12%2024%200q12-12%2024%200M540%2045q10-10%2020%200q10-10%2020%200%27/%3E%0A%3Cg%20fill%3D%27%232b1c10%27%20transform%3D%27translate%28-125%202%29%27%3E%3Ccircle%20cx%3D%27645%27%20cy%3D%27196%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M637%20204h16l3%2030h-22Z%27/%3E%3Ccircle%20cx%3D%27667%27%20cy%3D%27198%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M662%20206h10l14%2028h-30Z%27/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 220px no-repeat, linear-gradient(#fdf8ee, #f6ddb4); }
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">Harshit Photography</div>
-  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#book">Book</a></nav>
+  <div class="logo">Harshit Photography<small style="display:block; font:600 .75rem Poppins,sans-serif; letter-spacing:1px">Where Every Click Counts.</small></div>
+  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#book">Book</a><a href="#about">About Me</a></nav>
 </header>
 
 <section class="hero">
-  <p>WHERE EVERY CLICK COUNTS</p>
   <h1>Booking Open</h1>
   <p class="script">2026 - 2027 Season</p>
   <a class="btn" href="#book">Book your date</a>
@@ -61,16 +65,35 @@
 
 <section id="gallery">
   <h2>Gallery</h2>
-  <!-- To add a photo, replace the words with: <img src="photo1.jpg" alt="Wedding couple"> -->
-  <div class="grid">
-    <div class="photo">Wedding</div>
-    <div class="photo">Pre Wedding</div>
-    <div class="photo">Maternity</div>
-    <div class="photo">Baby</div>
-    <div class="photo">Drone</div>
-    <div class="photo">Events</div>
-  </div>
+  <div id="albums"></div>
 </section>
+
+<script>
+  // Upload photos named like wedding-1.jpg, wedding-2.jpg (numbers in order, no gaps)
+  const ALBUMS = { wedding:"Wedding", prewedding:"Pre Wedding", maternity:"Maternity", baby:"Baby", drone:"Drone", events:"Events" };
+  Object.entries(ALBUMS).forEach(function ([key, title]) {
+    const box = document.createElement("div");
+    box.innerHTML = `<h3 style="margin:28px 0 12px">${title}</h3><div class="grid"></div><p>Photos coming soon.</p>`;
+    document.getElementById("albums").appendChild(box);
+    const grid = box.querySelector(".grid");
+    function load(n) {
+      const img = new Image();
+      img.alt = `${title} photo ${n}`;
+      img.onload = function () {
+        const link = document.createElement("a");
+        link.className = "photo";
+        link.href = img.src;
+        link.target = "_blank";
+        link.appendChild(img);
+        grid.appendChild(link);
+        box.querySelector("p").hidden = true;
+        load(n + 1);
+      };
+      img.src = `${key}-${n}.jpg`;
+    }
+    load(1);
+  });
+</script>
 
 <section id="book">
   <h2>Book Your Dates</h2>
@@ -86,8 +109,43 @@
   </form>
 </section>
 
+<section id="about">
+  <h2>About Me</h2>
+  <div style="max-width:760px; margin:0 auto">
+    <style>#about p, #about ul { margin-bottom:14px; } #about ul { padding-left:22px; } #about h3 { margin:24px 0 10px; font-family:'Playfair Display',serif; }</style>
+    <p><strong>Harshit Patel – Professional Photographer &amp; Drone Cinematographer</strong></p>
+    <p>Hello! I'm Harshit Patel, a Professional Photographer and Drone Cinematographer based in Nargol, Gujarat, India, with 5+ years of professional experience in the photography and cinematography industry.</p>
+    <p>With a passion for creativity and storytelling, I have successfully covered 300+ Events &amp; Shoots, capturing unforgettable moments, genuine emotions, and beautiful stories through my lens.</p>
+
+    <h3>My Expertise</h3>
+    <p>I specialize in a wide range of photography and cinematography services, including:</p>
+    <ul>
+      <li>Wedding &amp; Candid Photography</li>
+      <li>Pre-Wedding Photography &amp; Cinematic Films</li>
+      <li>Maternity &amp; Baby Photography</li>
+      <li>Portrait &amp; Fashion Photography</li>
+      <li>Commercial &amp; Industrial Photography</li>
+      <li>Real Estate Photography</li>
+      <li>Event Photography &amp; Videography</li>
+      <li>Professional Drone Photography &amp; Videography</li>
+    </ul>
+
+    <h3>My Journey &amp; Achievements</h3>
+    <p>Photography is more than just a profession for me; it's an art of preserving emotions and creating memories that last forever. Over the years, my dedication and creative vision have earned me recognition and achievements, including:</p>
+    <ul>
+      <li><strong>2nd Rank</strong> – Capture the Nature Photography Contest, Valsad District.</li>
+      <li><strong>Top 100 Recognition</strong> – WallMag Drone Photography Awards 2026 for my drone photograph, "The Final Aarti – One Circle, One Faith."</li>
+    </ul>
+
+    <h3>My Vision</h3>
+    <p>I believe every moment has a unique story, and every frame deserves to be extraordinary. My approach combines creativity, technical expertise, attention to detail, and a passion for perfection.</p>
+    <p>Whether it's an intimate celebration, a grand wedding, a professional commercial project, or a breathtaking aerial perspective, my goal is to deliver exceptional quality and an unforgettable visual experience.</p>
+    <p>I don't just capture photographs; I capture emotions, create stories, and preserve memories that you can cherish for a lifetime.</p>
+  </div>
+</section>
+
 <footer>
-  <p class="script">Harshit Photography</p>
+  <p class="script">Harshit Photography<small style="display:block; font:600 .75rem Poppins,sans-serif; letter-spacing:1px">Where Every Click Counts.</small></p>
   <p>Nargol, Gujarat</p>
   <p><a href="tel:+917874742359">+91 78747 42359</a> · <a href="https://www.instagram.com/harshit_patel.__">Instagram</a></p>
 </footer>
