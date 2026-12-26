@@ -191,10 +191,11 @@
 <script>
   (function () {
     const list = document.getElementById("filmlist");
-    (function load(n) {
+    function load(n) {
+      const slot = list.appendChild(document.createElement("div"));
       const names = [`film-${n}.mp4`, `Film-${n}.mp4`, `film-${n}.MP4`, `Film-${n}.MP4`];
       (function attempt(i) {
-        if (i === names.length) return;
+        if (i === names.length) { slot.remove(); return; }
         const v = document.createElement("video");
         v.controls = true;
         v.playsInline = true;
@@ -202,14 +203,14 @@
         v.style.cssText = "width:100%; max-height:80vh; border-radius:16px; background:#000";
         v.onloadedmetadata = function () {
           v.onloadedmetadata = v.onerror = null;
-          list.appendChild(v);
-          document.getElementById("nofilm").hidden = true;
-          load(n + 1);
+          slot.appendChild(v);
         };
         v.onerror = function () { attempt(i + 1); };
         v.src = names[i];
       })(0);
-    })(1);
+    }
+    // Checks film-1 to film-12, so a missing number does not hide the others
+    for (let n = 1; n <= 12; n++) load(n);
   })();
 </script>
 
