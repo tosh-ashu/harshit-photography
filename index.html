@@ -179,11 +179,39 @@
 
 <section id="films">
   <h2>Films</h2>
-  <!-- To add more videos, copy the iframe line and change the video ID -->
-  <div style="display:grid; gap:16px; max-width:800px; margin:0 auto">
+  <!-- Upload videos named film-1.mp4, film-2.mp4 (numbers in order, no gaps) -->
+  <div id="filmlist" style="display:grid; gap:16px; max-width:800px; margin:0 auto"></div>
+  <p id="nofilm" hidden></p>
+  <!-- YouTube videos: to add more, copy the iframe line and change the video ID -->
+  <div style="display:grid; gap:16px; max-width:800px; margin:16px auto 0">
     <iframe src="https://www.youtube.com/embed/pl2CFORw21U" title="Harshit Photography film" style="width:100%; aspect-ratio:16/9; border:0; border-radius:16px" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
   </div>
 </section>
+
+<script>
+  (function () {
+    const list = document.getElementById("filmlist");
+    (function load(n) {
+      const names = [`film-${n}.mp4`, `Film-${n}.mp4`, `film-${n}.MP4`, `Film-${n}.MP4`];
+      (function attempt(i) {
+        if (i === names.length) return;
+        const v = document.createElement("video");
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+        v.style.cssText = "width:100%; max-height:80vh; border-radius:16px; background:#000";
+        v.onloadedmetadata = function () {
+          v.onloadedmetadata = v.onerror = null;
+          list.appendChild(v);
+          document.getElementById("nofilm").hidden = true;
+          load(n + 1);
+        };
+        v.onerror = function () { attempt(i + 1); };
+        v.src = names[i];
+      })(0);
+    })(1);
+  })();
+</script>
 
 <section id="book">
   <h2>Book Your Dates</h2>
