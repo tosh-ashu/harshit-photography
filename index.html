@@ -100,6 +100,9 @@
     #vgrid .photo:nth-child(7) { animation-delay:0.72s; }
     #vgrid .photo:nth-child(8) { animation-delay:0.84s; }
   }
+  #services .card { cursor:pointer; }
+  #services .card::after { content:"Book \2192"; display:block; margin-top:6px; font-size:.75rem; font-weight:600; color:var(--gold); }
+  #services .card:hover, #services .card:focus-visible { border-color:var(--gold); }
 </style>
 <link rel="icon" href="data:image/png;base64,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">
 </head>
@@ -254,7 +257,7 @@
     <input name="name" placeholder="Your name" aria-label="Your name" required>
     <select name="service" aria-label="Service">
       <option>Wedding Photography</option><option>Cinematic Film</option><option>Drone Shoot</option>
-      <option>Maternity Shoot</option><option>Baby Shoot</option><option>Pre Wedding Shoot</option><option>Engagement</option>
+      <option>Maternity Shoot</option><option>Baby Shoot</option><option>Pre Wedding Shoot</option><option>Engagement</option><option>Events &amp; More</option><option>Events &amp; More</option>
     </select>
     <input name="date" type="date" aria-label="Date" required>
     <input name="place" placeholder="Venue or city" aria-label="Venue or city" required>
@@ -325,6 +328,46 @@
       watcher.observe(el);
     });
   }
+</script>
+<script>
+  // Tapping a service card opens the booking form with that service selected
+  (function () {
+    const choices = ["Wedding Photography", "Cinematic Film", "Drone Shoot", "Maternity Shoot", "Baby Shoot", "Pre Wedding Shoot", "Events & More"];
+    document.querySelectorAll("#services .card").forEach(function (card, i) {
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.style.cursor = "pointer";
+      function book() {
+        document.querySelector('#form select[name="service"]').value = choices[i];
+        document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+      }
+      card.addEventListener("click", book);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); book(); }
+      });
+    });
+  })();
+</script>
+<script>
+  // Tapping a service opens the booking form with that service chosen
+  (function () {
+    const select = document.querySelector('#form select[name="service"]');
+    document.querySelectorAll("#services .card").forEach(function (card) {
+      const title = card.querySelector("h3").textContent.trim();
+      const choice = title === "Drone Shoots" ? "Drone Shoot" : title;
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      function book() {
+        select.value = choice;
+        document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        document.querySelector('#form input[name="name"]').focus({ preventScroll: true });
+      }
+      card.addEventListener("click", book);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); book(); }
+      });
+    });
+  })();
 </script>
 </body>
 </html>
